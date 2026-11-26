@@ -1,0 +1,13 @@
+services:
+  - type: web
+    runtime: static
+    name: fork-and-pin
+    staticPublishPath: .
+    buildCommand: ""
+    headers:
+      - path: /engine/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*.json
+        name: Cache-Control
+        value: public, max-age=86400
